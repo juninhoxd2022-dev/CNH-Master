@@ -1,0 +1,112 @@
+{
+    "name": "CNH Master - Simulado para Habilitação",
+    "short_name": "CNH Master",
+    "description": "Estude para sua CNH com simulados e gamificação! Questões atualizadas do DETRAN, conquistas e muito mais.",
+    "start_url": "./index.html",
+    "id": "./",
+    "scope": "./",
+    "lang": "pt-BR",
+    "dir": "ltr",
+
+    "display": "standalone",
+    "display_override": ["window-controls-overlay", "standalone", "minimal-ui", "browser"],
+
+    "background_color": "#0F0F1A",
+    "theme_color": "#6C63FF",
+    "orientation": "portrait-primary",
+
+    "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
+
+    "categories": ["education", "utilities"],
+
+    "prefer_related_applications": false,
+    "related_applications": [
+        {
+            "platform": "webapp",
+            "url": "https://cnh-master.vercel.app/manifest.json"
+        }
+    ],
+
+    "scope_extensions": [],
+
+    "icons": [
+        {
+            "src": "icons/icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon-maskable-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/icon-maskable-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+
+    "screenshots": [
+        {
+            "src": "screenshots/screenshot-mobile-1.png",
+            "sizes": "390x844",
+            "type": "image/png",
+            "form_factor": "narrow",
+            "label": "Tela de Simulados"
+        },
+        {
+            "src": "screenshots/screenshot-mobile-2.png",
+            "sizes": "390x844",
+            "type": "image/png",
+            "form_factor": "narrow",
+            "label": "Conquistas e Gamificação"
+        },
+        {
+            "src": "screenshots/screenshot-wide-1.png",
+            "sizes": "1280x800",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "CNH Master no Desktop"
+        }
+    ],
+
+    "shortcuts": [
+        {
+            "name": "Iniciar Simulado",
+            "short_name": "Simulado",
+            "description": "Começar um simulado agora",
+            "url": "./index.html#simulado",
+            "icons": [{ "src": "icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
+        },
+        {
+            "name": "Modo Estudo",
+            "short_name": "Estudo",
+            "description": "Estudar por categoria",
+            "url": "./index.html#study",
+            "icons": [{ "src": "icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
+        }
+    ],
+
+    "share_target": {
+        "action": "./index.html",
+        "method": "GET",
+        "params": { "title": "title", "text": "text", "url": "url" }
+    },
+
+    "protocol_handlers": [],
+    "file_handlers": [],
+    "handle_links": "preferred",
+    "launch_handler": {
+        "client_mode": "navigate-existing"
+    }
+}

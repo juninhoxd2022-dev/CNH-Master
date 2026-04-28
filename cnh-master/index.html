@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>CNH Master - Sua CNH é aqui! 🚗</title>
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-icon">
+                <i class="fas fa-car-side"></i>
+            </div>
+            <h1>CNH Master</h1>
+            <p>Sua aprovação começa aqui!</p>
+            <div class="splash-loader">
+                <div class="splash-loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP CONTAINER -->
+    <div id="app" class="app-container" style="display:none;">
+
+        <!-- ============ TELA: HOME ============ -->
+        <section id="screen-home" class="screen active">
+            <header class="home-header">
+                <div class="header-top">
+                    <div class="user-info">
+                        <div class="avatar" id="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-text">
+                            <span class="greeting">Olá! 👋</span>
+                            <h2 id="user-name-display">Estudante</h2>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <div class="streak-badge" id="streak-badge">
+                            <i class="fas fa-fire"></i>
+                            <span id="streak-count">0</span>
+                        </div>
+                        <button class="icon-btn" onclick="App.navigate('profile')">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="level-bar-container">
+                    <div class="level-info">
+                        <span class="level-label">Nível <span id="user-level">1</span></span>
+                        <span class="xp-label"><span id="user-xp">0</span>/<span id="xp-needed">100</span> XP</span>
+                    </div>
+                    <div class="level-bar">
+                        <div class="level-bar-fill" id="level-bar-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="home-content">
+                <!-- Stats Cards -->
+                <div class="stats-row">
+                    <div class="stat-card stat-purple">
+                        <i class="fas fa-brain"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-studied">0</span>
+                            <span class="stat-label">Estudadas</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-correct">0%</span>
+                            <span class="stat-label">Acertos</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-orange">
+                        <i class="fas fa-trophy"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-achievements">0</span>
+                            <span class="stat-label">Conquistas</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ===== BANNER PUBLICITÁRIO ===== -->
+                <div class="ad-banner-slot ad-banner-home"></div>
+                <!-- Quick Actions -->
+                <h3 class="section-title">Começar Agora</h3>
+                <div class="action-cards">
+                    <div class="action-card card-simulado" onclick="App.navigate('simulado-config')">
+                        <div class="action-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="action-text">
+                            <h4>Simulado</h4>
+                            <p>30 questões como na prova real</p>
+                            <span class="badge-free">GRÁTIS</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="action-card card-apostila" onclick="App.navigate('apostila')">
+                        <div class="action-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="action-text">
+                            <h4>Apostila</h4>
+                            <p>Teoria completa com ilustrações</p>
+                            <span class="badge-free">GRÁTIS</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="action-card card-estudo" onclick="App.navigate('study')">
+                        <div class="action-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="action-text">
+                            <h4>Modo Estudo</h4>
+                            <p>Estude por categoria com explicações</p>
+                            <span class="badge-free">GRÁTIS</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="action-card card-conquistas" onclick="App.navigate('achievements')">
+                        <div class="action-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="action-text">
+                            <h4>Conquistas</h4>
+                            <p>Complete desafios e ganhe XP</p>
+                            <span class="badge-free">GRÁTIS</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="action-card card-revisao" onclick="App.checkPremiumAccess('revisao')">
+                        <div class="action-icon">
+                            <i class="fas fa-redo-alt"></i>
+                        </div>
+                        <div class="action-text">
+                            <h4>Revisão Inteligente</h4>
+                            <p>Pratique as questões que você errou</p>
+                            <span class="badge-free">GRÁTIS</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <!-- NOVAS FEATURES GRÁTIS -->
+                <h3 class="section-title" style="margin-top:24px;">Ferramentas Extras <span class="badge-free" style="vertical-align:middle;font-size:10px;">GRÁTIS</span></h3>
+                <div class="action-cards">
+                    <div class="action-card card-flashcards" onclick="App.openFlashcards()">
+                        <div class="action-icon"><i class="fas fa-layer-group"></i></div>
+                        <div class="action-text">
+                            <h4>Flashcards</h4>
+                            <p>30 cartões para memorizar rápido</p>
+                            <span class="badge-free">GRÁTIS</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="action-card card-quiz-sinais" onclick="App.openQuizSinais()">
+                        <div class="action-icon"><i class="fas fa-traffic-light"></i></div>
+                        <div class="action-text">
+                            <h4>Quiz de Sinais</h4>
+                            <p>Identifique placas e semáforos</p>
+                            <span class="badge-free">GRÁTIS</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="action-card card-pontos" onclick="App.navigate('pontos')">
+                        <div class="action-icon"><i class="fas fa-calculator"></i></div>
+                        <div class="action-text">
+                            <h4>Calculadora CNH</h4>
+                            <p>Simule pontos na sua carteira</p>
+                            <span class="badge-free">GRÁTIS</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="action-card card-historico" onclick="App.openHistorico()">
+                        <div class="action-icon"><i class="fas fa-chart-bar"></i></div>
+                        <div class="action-text">
+                            <h4>Meu Histórico</h4>
+                            <p>Veja sua evolução nos simulados</p>
+                            <span class="badge-free">GRÁTIS</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+
+                <!-- ===== BANNER PUBLICITÁRIO ===== -->
+                <div class="ad-banner-slot ad-banner-mid" style="margin: 4px 0;"></div>
+                <!-- Dica do Dia -->
+                <div class="dica-do-dia-wrap" id="dica-do-dia-card" onclick="App.navigate('apostila')"></div>
+
+                <!-- Daily Challenge -->
+                <div class="daily-challenge" id="daily-challenge" onclick="App.checkPremiumAccess('daily')">
+                    <div class="daily-header">
+                        <i class="fas fa-star"></i>
+                        <span>Desafio Diário</span>
+                        <span class="badge-free">GRÁTIS</span>
+                    </div>
+                    <p>Complete o desafio de hoje e ganhe <strong>50 XP</strong> bônus!</p>
+                    <div class="daily-progress">
+                        <div class="daily-bar">
+                            <div class="daily-bar-fill" id="daily-bar-fill" style="width:0%"></div>
+                        </div>
+                        <span id="daily-progress-text">0/5 questões</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TELA: CONFIG SIMULADO ============ -->
+        <section id="screen-simulado-config" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Simulado</h2>
+                <div></div>
+            </header>
+            <div class="screen-content">
+                <div class="config-hero">
+                    <div class="config-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Simulado DETRAN</h3>
+                    <p>Simule a prova real do DETRAN com 30 questões aleatórias. Você precisa acertar pelo menos 21 para ser aprovado!</p>
+                </div>
+                <div class="config-details">
+                    <div class="config-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span>30 Questões</span>
+                    </div>
+                    <div class="config-item">
+                        <i class="fas fa-clock"></i>
+                        <span>40 minutos</span>
+                    </div>
+                    <div class="config-item">
+                        <i class="fas fa-check-double"></i>
+                        <span>21 acertos para aprovação</span>
+                    </div>
+                    <div class="config-item">
+                        <i class="fas fa-random"></i>
+                        <span>Questões aleatórias</span>
+                    </div>
+                </div>
+                <button class="btn-primary btn-large" onclick="App.startSimulado()">
+                    <i class="fas fa-play"></i>
+                    Iniciar Simulado
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ TELA: SIMULADO ============ -->
+        <section id="screen-simulado" class="screen">
+            <header class="simulado-header">
+                <div class="simulado-top">
+                    <button class="back-btn" onclick="App.confirmExit()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="simulado-timer" id="simulado-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer-display">40:00</span>
+                    </div>
+                    <div class="simulado-counter">
+                        <span id="question-current">1</span>/<span id="question-total">30</span>
+                    </div>
+                </div>
+                <div class="simulado-progress">
+                    <div class="simulado-progress-bar" id="simulado-progress-bar" style="width:3.33%"></div>
+                </div>
+            </header>
+            <div class="simulado-content">
+                <div class="question-category" id="question-category">Legislação</div>
+                <div class="question-text" id="question-text">
+                    Carregando questão...
+                </div>
+                <div class="options-list" id="options-list">
+                    <!-- Options rendered by JS -->
+                </div>
+            </div>
+            <div class="simulado-footer">
+                <button class="btn-secondary" id="btn-prev" onclick="App.prevQuestion()" disabled>
+                    <i class="fas fa-arrow-left"></i> Anterior
+                </button>
+                <button class="btn-primary" id="btn-next" onclick="App.nextQuestion()">
+                    Próxima <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-primary btn-finish" id="btn-finish" onclick="App.finishSimulado()" style="display:none;">
+                    <i class="fas fa-flag-checkered"></i> Finalizar
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ TELA: RESULTADO ============ -->
+        <section id="screen-result" class="screen">
+            <div class="result-content">
+                <div class="result-icon" id="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2 id="result-title">Resultado</h2>
+                <p id="result-subtitle">Veja como você foi!</p>
+
+                <div class="result-score-circle">
+                    <svg viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="54" class="score-bg"/>
+                        <circle cx="60" cy="60" r="54" class="score-fill" id="score-circle"/>
+                    </svg>
+                    <div class="score-text">
+                        <span class="score-number" id="score-number">0</span>
+                        <span class="score-label">de 30</span>
+                    </div>
+                </div>
+
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <i class="fas fa-check text-green"></i>
+                        <span><span id="result-correct">0</span> Corretas</span>
+                    </div>
+                    <div class="result-stat">
+                        <i class="fas fa-times text-red"></i>
+                        <span><span id="result-wrong">0</span> Erradas</span>
+                    </div>
+                    <div class="result-stat">
+                        <i class="fas fa-minus-circle text-gray"></i>
+                        <span><span id="result-blank">0</span> Em branco</span>
+                    </div>
+                    <div class="result-stat">
+                        <i class="fas fa-clock text-blue"></i>
+                        <span id="result-time">00:00</span>
+                    </div>
+                </div>
+
+                <div class="result-xp" id="result-xp" style="display:none;">
+                    <i class="fas fa-star"></i>
+                    <span>+<span id="xp-earned">0</span> XP conquistados!</span>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn-primary btn-large" onclick="App.navigate('simulado-config')">
+                        <i class="fas fa-redo"></i> Novo Simulado
+                    </button>
+                    <button class="btn-secondary" onclick="App.showReview()">
+                        <i class="fas fa-search"></i> Revisar Respostas
+                    </button>
+                    <button class="btn-ghost" onclick="App.navigate('home')">
+                        <i class="fas fa-home"></i> Voltar ao Início
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TELA: REVISÃO ============ -->
+        <section id="screen-review" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('result')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Revisão</h2>
+                <div></div>
+            </header>
+            <div class="screen-content" id="review-content">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ============ TELA: ESTUDO ============ -->
+        <section id="screen-study" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Modo Estudo</h2>
+                <div></div>
+            </header>
+            <div class="screen-content">
+                <div class="study-categories" id="study-categories">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TELA: ESTUDO QUESTÃO ============ -->
+        <section id="screen-study-question" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('study')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 id="study-category-title">Categoria</h2>
+                <span class="study-progress-text" id="study-progress-text">1/10</span>
+            </header>
+            <div class="simulado-content">
+                <div class="question-text" id="study-question-text">Carregando...</div>
+                <div class="options-list" id="study-options-list"></div>
+                <div class="study-explanation" id="study-explanation" style="display:none;">
+                    <div class="explanation-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Explicação</span>
+                    </div>
+                    <p id="explanation-text"></p>
+                </div>
+            </div>
+            <div class="simulado-footer">
+                <button class="btn-primary btn-large" id="study-next-btn" onclick="App.nextStudyQuestion()" style="display:none;">
+                    Próxima <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ TELA: CONQUISTAS ============ -->
+        <section id="screen-achievements" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Conquistas</h2>
+                <div class="achievement-count-header">
+                    <i class="fas fa-trophy"></i>
+                    <span id="achievement-count-display">0/20</span>
+                </div>
+            </header>
+            <div class="screen-content" id="achievements-content">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ============ TELA: DESAFIO DIÁRIO ============ -->
+        <section id="screen-daily" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Desafio Diário</h2>
+                <div class="daily-xp-header">
+                    <i class="fas fa-star"></i>
+                    <span>50 XP</span>
+                </div>
+            </header>
+            <div class="simulado-content">
+                <div class="daily-info-bar">
+                    <span id="daily-q-counter">Questão 1 de 5</span>
+                </div>
+                <div class="question-text" id="daily-question-text">Carregando...</div>
+                <div class="options-list" id="daily-options-list"></div>
+                <div class="study-explanation" id="daily-explanation" style="display:none;">
+                    <div class="explanation-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Explicação</span>
+                    </div>
+                    <p id="daily-explanation-text"></p>
+                </div>
+            </div>
+            <div class="simulado-footer">
+                <button class="btn-primary btn-large" id="daily-next-btn" onclick="App.nextDailyQuestion()" style="display:none;">
+                    Próxima <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+
+        </section>
+
+        <!-- TELA: REVISÃO INTELIGENTE -->
+        <section id="screen-revisao" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Revisão Inteligente</h2>
+                <div></div>
+            </header>
+            <div class="screen-content">
+                <div class="config-hero">
+                    <div class="config-icon" style="background: #FF6B6B22; color: #FF6B6B;">
+                        <i class="fas fa-redo-alt"></i>
+                    </div>
+                    <h3>Revisar Erros</h3>
+                    <p id="revisao-intro-text">Pratique as questões que você errou para fixar!</p>
+                </div>
+                <div id="revisao-question-area" style="display:none;">
+                    <div class="study-progress-bar-container">
+                        <span class="study-progress-text" id="revisao-progress-text">1/10</span>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-meta">
+                            <span class="q-category" id="revisao-question-category"></span>
+                        </div>
+                        <p class="question-text" id="revisao-question-text"></p>
+                    </div>
+                    <div class="options-list" id="revisao-options-list"></div>
+                    <div class="explanation-box" id="revisao-explanation" style="display:none;">
+                        <i class="fas fa-lightbulb"></i>
+                        <p id="revisao-explanation-text"></p>
+                    </div>
+                    <button class="btn-primary" id="revisao-next-btn" onclick="App.nextRevisaoQuestion()" style="display:none; margin-top:16px;">
+                        Próxima <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div id="revisao-empty" style="display:none; text-align:center; padding: 40px 20px;">
+                    <div style="font-size:60px; margin-bottom:16px;">🎉</div>
+                    <h3>Nenhum erro registrado!</h3>
+                    <p style="color:var(--text-muted);">Faça um simulado e volte aqui para revisar o que errar.</p>
+                    <button class="btn-primary" style="margin-top:24px;" onclick="App.navigate('simulado-config')">Fazer Simulado</button>
+                </div>
+                <button id="revisao-start-btn" class="btn-primary btn-large" onclick="App.startRevisao()" style="margin-top:24px;">
+                    <i class="fas fa-play"></i>
+                    Iniciar Revisão
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ TELA: PERFIL ============ -->
+        <section id="screen-profile" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Perfil</h2>
+                <div></div>
+            </header>
+            <div class="screen-content">
+                <div class="profile-header-card">
+                    <div class="profile-avatar" id="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-name-edit">
+                        <input type="text" id="profile-name-input" placeholder="Seu nome" maxlength="20">
+                        <button class="btn-small" onclick="App.saveName()">Salvar</button>
+                    </div>
+                    <div class="profile-premium-status active" id="profile-premium-status">
+                        <i class="fas fa-gift"></i> App 100% Gratuito
+                    </div>
+                </div>
+
+                <div class="profile-stats-grid">
+                    <div class="profile-stat-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span class="profile-stat-val" id="profile-total-simulados">0</span>
+                        <span class="profile-stat-name">Simulados</span>
+                    </div>
+                    <div class="profile-stat-item">
+                        <i class="fas fa-check"></i>
+                        <span class="profile-stat-val" id="profile-total-correct">0</span>
+                        <span class="profile-stat-name">Acertos</span>
+                    </div>
+                    <div class="profile-stat-item">
+                        <i class="fas fa-fire"></i>
+                        <span class="profile-stat-val" id="profile-best-streak">0</span>
+                        <span class="profile-stat-name">Melhor Sequência</span>
+                    </div>
+                    <div class="profile-stat-item">
+                        <i class="fas fa-star"></i>
+                        <span class="profile-stat-val" id="profile-total-xp">0</span>
+                        <span class="profile-stat-name">XP Total</span>
+                    </div>
+                </div>
+
+                <!-- CARD NOTIFICAÇÕES -->
+                <div class="notif-card" id="notif-card">
+                    <div class="notif-card-header">
+                        <div class="notif-card-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="notif-card-title">
+                            <h4>Lembretes de Estudo</h4>
+                            <p id="notif-status-text">Ative para não esquecer de estudar</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notif-toggle" onchange="App.toggleNotifications(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notif-options" id="notif-options" style="display:none;">
+                        <p class="notif-options-label">Horário do lembrete:</p>
+                        <div class="notif-time-grid">
+                            <button class="notif-time-btn active" data-hour="8" onclick="App.setNotifTime(8, this)">🌅 8h</button>
+                            <button class="notif-time-btn" data-hour="12" onclick="App.setNotifTime(12, this)">☀️ 12h</button>
+                            <button class="notif-time-btn" data-hour="18" onclick="App.setNotifTime(18, this)">🌆 18h</button>
+                            <button class="notif-time-btn" data-hour="21" onclick="App.setNotifTime(21, this)">🌙 21h</button>
+                        </div>
+                        <button class="notif-test-btn" onclick="App.sendTestNotification()">
+                            <i class="fas fa-paper-plane"></i> Enviar notificação teste
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-menu">
+                    <button class="profile-menu-item" onclick="App.resetProgress()">
+                        <i class="fas fa-trash-alt"></i>
+                        <span>Resetar Progresso</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="profile-menu-item" onclick="App.shareApp()">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Compartilhar App</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="app-version">
+                    CNH Master v3.0 — 100% Gratuito
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TELA: FLASHCARDS ============ -->
+        <section id="screen-flashcards" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Flashcards</h2>
+                <span id="flashcard-count" style="font-size:13px;color:var(--text-muted);font-weight:600;">1/30</span>
+            </header>
+            <div class="screen-content" style="display:flex;flex-direction:column;align-items:center;padding:16px;">
+                <p style="color:var(--text-muted);font-size:13px;text-align:center;margin-bottom:20px;">Toque no cartão para revelar a resposta!</p>
+
+                <div id="flashcard-card" class="flashcard" onclick="Flashcards.flip()">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-icon"><i class="fas fa-question-circle"></i></div>
+                            <p id="flashcard-front-text"></p>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-icon" style="color:#00C9A7;"><i class="fas fa-lightbulb"></i></div>
+                            <p id="flashcard-back-text"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flashcard-nav">
+                    <button id="flashcard-prev" class="fc-nav-btn" onclick="Flashcards.prev()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <button class="fc-flip-btn" onclick="Flashcards.flip()">
+                        <i class="fas fa-sync-alt"></i> Virar
+                    </button>
+                    <button class="fc-nav-btn" onclick="Flashcards.next()">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="flashcard-tips">
+                    <div class="fc-tip"><i class="fas fa-info-circle"></i> 30 cartões com os tópicos mais cobrados na prova</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TELA: QUIZ DE SINAIS ============ -->
+        <section id="screen-quiz-sinais" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Quiz de Sinais</h2>
+                <span id="quiz-sinais-score" style="font-size:13px;color:var(--success);font-weight:700;">✅ 0</span>
+            </header>
+            <div class="screen-content">
+                <div id="quiz-sinais-container">
+                    <div style="text-align:center;padding:8px 0 16px 0;">
+                        <span id="quiz-sinais-count" style="font-size:13px;color:var(--text-muted);"></span>
+                    </div>
+                    <div id="quiz-sinais-svg" class="quiz-sinais-img"></div>
+                    <p id="quiz-sinais-pergunta" class="quiz-sinais-pergunta"></p>
+                    <div id="quiz-sinais-opcoes" class="quiz-sinais-opcoes"></div>
+                    <div id="quiz-sinais-explicacao" class="quiz-sinais-explicacao" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TELA: CALCULADORA DE PONTOS ============ -->
+        <section id="screen-pontos" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Calculadora CNH</h2>
+                <div></div>
+            </header>
+            <div class="screen-content">
+                <div class="pontos-hero">
+                    <div class="pontos-total-display">
+                        <span id="pontos-result">0</span>
+                        <span class="pontos-de-20">/ 20 pontos</span>
+                    </div>
+                    <div class="pontos-bar-wrap">
+                        <div class="pontos-bar-bg">
+                            <div id="pontos-bar" class="pontos-bar-fill" style="width:0%;"></div>
+                        </div>
+                        <div class="pontos-bar-markers">
+                            <span style="left:0%">0</span>
+                            <span style="left:50%">10</span>
+                            <span style="left:75%">15</span>
+                            <span style="left:100%">20</span>
+                        </div>
+                    </div>
+                    <div id="pontos-status" class="pontos-status">Adicione infrações para calcular.</div>
+                </div>
+
+                <h3 class="section-title" style="margin-top:24px;">Adicionar Infrações</h3>
+                <div class="pontos-infractions">
+                    <div class="pontos-item">
+                        <div class="pontos-item-info">
+                            <span class="pontos-badge" style="background:#FF3B30;">7 pts</span>
+                            <div>
+                                <div class="pontos-item-name">Gravíssima</div>
+                                <div class="pontos-item-ex">Celular, avançar sinal, ultrapassagem proibida</div>
+                            </div>
+                        </div>
+                        <div class="pontos-counter">
+                            <button onclick="PontosCalc.update('gravissima',-1)">−</button>
+                            <span id="count-gravissima">0</span>
+                            <button onclick="PontosCalc.update('gravissima',1)">+</button>
+                        </div>
+                    </div>
+                    <div class="pontos-item">
+                        <div class="pontos-item-info">
+                            <span class="pontos-badge" style="background:#FF9500;">5 pts</span>
+                            <div>
+                                <div class="pontos-item-name">Grave</div>
+                                <div class="pontos-item-ex">Não usar cinto, excesso de velocidade (até 50%)</div>
+                            </div>
+                        </div>
+                        <div class="pontos-counter">
+                            <button onclick="PontosCalc.update('grave',-1)">−</button>
+                            <span id="count-grave">0</span>
+                            <button onclick="PontosCalc.update('grave',1)">+</button>
+                        </div>
+                    </div>
+                    <div class="pontos-item">
+                        <div class="pontos-item-info">
+                            <span class="pontos-badge" style="background:#FFCC02;color:#333;">4 pts</span>
+                            <div>
+                                <div class="pontos-item-name">Média</div>
+                                <div class="pontos-item-ex">Buzinar em área de silêncio, parar sobre faixa</div>
+                            </div>
+                        </div>
+                        <div class="pontos-counter">
+                            <button onclick="PontosCalc.update('media',-1)">−</button>
+                            <span id="count-media">0</span>
+                            <button onclick="PontosCalc.update('media',1)">+</button>
+                        </div>
+                    </div>
+                    <div class="pontos-item">
+                        <div class="pontos-item-info">
+                            <span class="pontos-badge" style="background:#34C759;">3 pts</span>
+                            <div>
+                                <div class="pontos-item-name">Leve</div>
+                                <div class="pontos-item-ex">Luz de placa apagada, espelho danificado</div>
+                            </div>
+                        </div>
+                        <div class="pontos-counter">
+                            <button onclick="PontosCalc.update('leve',-1)">−</button>
+                            <span id="count-leve">0</span>
+                            <button onclick="PontosCalc.update('leve',1)">+</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-secondary" style="margin-top:16px;width:100%;" onclick="PontosCalc.reset()">
+                    <i class="fas fa-redo"></i> Resetar
+                </button>
+                <div class="pontos-info-card">
+                    <i class="fas fa-info-circle"></i>
+                    <p><strong>Lembrete:</strong> Com 20 pontos em 12 meses, a CNH é suspensa. Infrações gravíssimas têm valor ×1, mas a multa é multiplicada por um fator de até ×10.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TELA: HISTÓRICO ============ -->
+        <section id="screen-historico" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Meu Histórico</h2>
+                <div></div>
+            </header>
+            <div class="screen-content">
+                <div id="historico-chart"></div>
+                <div style="margin-top:24px;" id="historico-list"></div>
+            </div>
+        </section>
+
+        <!-- ============ TELA: APOSTILA HOME ============ -->
+        <section id="screen-apostila" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Apostila</h2>
+                <div class="apostila-header-badge">
+                    <i class="fas fa-book"></i>
+                </div>
+            </header>
+            <div class="screen-content" id="apostila-home-content">
+                <!-- Rendered by Apostila.renderHome() -->
+            </div>
+        </section>
+
+        <!-- ============ TELA: APOSTILA CAPÍTULO ============ -->
+        <section id="screen-apostila-chapter" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="App.navigate('apostila')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 id="apostila-chapter-title">Capítulo</h2>
+                <div></div>
+            </header>
+            <div class="screen-content" id="apostila-chapter-body">
+                <!-- Rendered by Apostila.openChapter() -->
+            </div>
+        </section>
+
+        <!-- ============ BOTTOM NAV ============ -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <button class="nav-item active" onclick="App.navigate('home')" data-screen="home">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </button>
+            <button class="nav-item" onclick="App.navigate('simulado-config')" data-screen="simulado-config">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Simulado</span>
+            </button>
+            <button class="nav-item" onclick="App.navigate('apostila')" data-screen="apostila">
+                <i class="fas fa-book-open"></i>
+                <span>Apostila</span>
+            </button>
+            <button class="nav-item" onclick="App.navigate('study')" data-screen="study">
+                <i class="fas fa-brain"></i>
+                <span>Estudo</span>
+            </button>
+            <button class="nav-item" onclick="App.navigate('profile')" data-screen="profile">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </button>
+        </nav>
+
+
+        <!-- ===== ANÚNCIO INTERSTICIAL ===== -->
+        <div id="ad-interstitial-overlay" class="ad-interstitial-overlay" style="display:none;">
+            <div class="ad-interstitial-box">
+                <div class="ad-interstitial-header">
+                    <span class="ad-label">Publicidade</span>
+                    <button id="ad-skip-btn" class="ad-skip-btn" onclick="Ads.closeInterstitial()" disabled>
+                        <span id="ad-countdown">5</span>s
+                    </button>
+                </div>
+                <div class="ad-interstitial-content">
+                    <!-- 
+                        INTEGRAÇÃO ADMOB / ADSENSE:
+                        Cole aqui o código do seu anúncio intersticial.
+                        Exemplo AdSense:
+                        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                        <ins class="adsbygoogle" ...></ins>
+                    -->
+                    <div class="ad-interstitial-placeholder">
+                        <i class="fas fa-bullhorn"></i>
+                        <p>Espaço para anúncio</p>
+                        <small>Seu anúncio aparecerá aqui</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ MODAIS ============ -->
+        <div class="modal-overlay" id="modal-overlay" onclick="App.closeModal()"></div>
+        <div class="modal" id="modal">
+            <div class="modal-content" id="modal-content"></div>
+        </div>
+
+        <!-- TOAST -->
+        <div class="toast-container" id="toast-container"></div>
+
+        <!-- Achievement Popup -->
+        <div class="achievement-popup" id="achievement-popup">
+            <div class="achievement-popup-content">
+                <div class="achievement-popup-icon" id="achievement-popup-icon">🏆</div>
+                <h3>Conquista Desbloqueada!</h3>
+                <p id="achievement-popup-name">Nome da conquista</p>
+                <span class="achievement-popup-xp" id="achievement-popup-xp">+50 XP</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/features.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/apostila.js"></script>
+    <script src="js/ads.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- PWA: Registro do Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .then(reg => {
+                        console.log('[PWA] Service Worker registrado com sucesso:', reg.scope);
+                        // Verifica atualizações a cada 60 min
+                        setInterval(() => reg.update(), 60 * 60 * 1000);
+                    })
+                    .catch(err => console.error('[PWA] Falha ao registrar Service Worker:', err));
+            });
+        }
+    </script>
+</body>
+</html>
